@@ -1,5 +1,10 @@
 server:
   port: 8082
+  tomcat:
+    threads:
+      max: 25
+    accept-count: 25
+    max-connections: 100
 #spring:
 #  application:
 #    name: cart-service
@@ -12,7 +17,7 @@ server:
 #    password: ${hm.db.pw}
 #  cloud:
 #    nacos:
-#      server-addr: 192.168.226.128:8848
+#      server-addr: 192.168.163.128:8848
 #mybatis-plus:
 #  configuration:
 #    default-enum-type-handler: com.baomidou.mybatisplus.core.handlers.MybatisEnumTypeHandler
@@ -45,6 +50,8 @@ server:
 feign:
   okhttp:
     enabled: true
+  sentinel:
+    enabled: true
 #hm:
 #  jwt:
 #    location: classpath:hmall.jks
@@ -64,3 +71,9 @@ hm:
   swagger:
     title: "黑马商城购物车服务接口文档"
     package: com.hmall.cart.controller
+spring:
+  cloud:
+    sentinel:
+      transport:
+        dashboard: localhost:8090 # sentinel的控制台地址
+      http-method-specify: true #是否设置请求方式作为资源名称
